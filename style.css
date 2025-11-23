@@ -1,0 +1,182 @@
+
+  :root{
+    --bg:#f7f7f7;
+    --card:#ffffff;
+    --outer-border:#d6d6d6;     /* table outer border */
+    --cell-border:#e4e4e4;      /* cell outer boxes */
+    --inner-border:#e0e0e0;     /* inner light border */
+    --muted:#7f7f7f;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--bg);
+    font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    color:#222;
+    padding:26px;
+  }
+
+  /* page frame to mimic your earlier layout */
+  .canvas{
+    max-width:1180px;
+    margin:18px auto;
+    background:var(--card);
+    border:2px solid #e9e9e9;
+    padding:18px;
+    box-shadow:0 4px 14px rgba(0,0,0,0.06);
+  }
+
+.lower-box {
+  background: #fff;
+  border: 2px solid #d6d6d6;
+  border-radius: 8px;
+  padding: 18px;
+  margin-top:18px;
+}
+.header {
+  background: #fff;
+  border: 2px solid #d6d6d6;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  margin-bottom: 18px; 
+  display: flex;
+  text-align: center;
+  justify-content: space-between;
+  position: relative;
+  
+}
+  .brand{font-weight:700;font-size:26px;margin: 0 auto;}
+  .profile{
+    display:flex;
+    gap:10px;
+    align-items:center;
+    color:var(--muted)
+    
+}
+
+  .page-title{ 
+    text-align:center; 
+    font-size:30px; 
+    font-weight:700; 
+    margin:18px 0; 
+    margin: 18px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+  /* Filter row - simplified */
+  .filters{display:flex;gap:18px;align-items:center;padding:8px 8px 18px 8px;justify-content: space-around;}
+  .filters label{font-weight:600;color:var(--muted);margin-right:8px}
+  .filters .input{padding:9px;border:1px solid var(--cell-border);border-radius:6px;background:#fff}
+
+  /* Table outer wrapper (to mimic grey border around whole grid) */
+  .table-frame{
+    border:2px solid var(--outer-border);
+    padding:12px;
+    background:#fff;
+  }
+
+  /* header row */
+  .grid-header{
+    display:grid;
+    grid-template-columns: 160px 1fr 1.6fr 1fr 120px;
+    gap:12px;
+    margin-bottom:12px;
+  }
+  .grid-header .hcell{
+    background:#e9e9e9;
+    padding:14px;
+    text-align:center;
+    font-weight:700;
+    border:1px solid #d6d6d6;
+    border-radius:4px;
+    color:#555;
+  }
+
+  /* main columns (each column contains stacked little boxes) */
+  .grid-columns{
+    display:grid;
+    grid-template-columns: 160px 1fr 1.6fr 1fr 120px;
+    gap:12px;
+    align-items:stretch;
+  }
+
+  /* Each column physical container has a thin outer border like screenshot */
+  .col{
+    border:2px solid #e9e9e9;
+    padding:10px;
+    border-radius:4px;
+    min-height:420px; /* match the tall area in screenshot */
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    background:linear-gradient(#fff,#fff);
+  }
+
+  /* each small box style (the repeated boxes you asked about) */
+  .mini-box{
+    border:2px solid var(--cell-border);
+    background:#fff;
+    padding:11px 12px;
+    border-radius:4px;
+    position:relative;
+    min-height:40px;
+    display:flex;
+    align-items:center;
+    font-size:15px;
+    color:#333;
+    flex: 100;
+    /* subtle inner line to mimic the screenshot double-border look */
+    box-shadow:
+      inset 0 1px 0 rgba(0,0,0,0.03),
+      0 0 0 0 rgba(0,0,0,0,0);
+  }
+
+  
+  /* Empty mini-box variant (no text) - keeps same height */
+  .mini-box.empty{
+    background:#fff;
+  }
+
+  /* Action column: align icons vertically corresponding to each row */
+  .actions-col{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+    align-items:center;
+    
+  }
+
+  /* each action stack container to mimic small grey square with icons stacked vertically in screenshot */
+  .action-stack{
+    width:100px;
+    min-height:40;
+    border:2px solid var(--cell-border);
+    border-radius:6px;
+    background:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    padding:6px;
+    box-shadow:inset 0 1px 0 rgba(0,0,0,0.03);
+    flex: 100;
+  }
+
+  /* styled svg icons to match screenshot look */
+  .icon {
+    width:28px;height:28px;display:inline-block;
+  }
+
+  /* small spacing to simulate many empty boxes below */
+  .spacer {flex:1}
+
+  /* footer small line */
+  .bottom-gap{height:18px}
+  
+  /* responsive tweak */
+  @media (max-width:980px){
+    .grid-header, .grid-columns { grid-template-columns: 120px 1fr 1fr 1fr 100px; }
+    .col { min-height:380px; }
+  }
